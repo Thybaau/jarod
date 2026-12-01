@@ -101,6 +101,7 @@ jobs:
           K8S_CA_DATA: ${{ secrets.K8S_CA_DATA }}
           HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${{ secrets.HERMES_DASHBOARD_BASIC_AUTH_PASSWORD }}
           ARCHER_ADMIN_PASSWORD: ${{ secrets.ARCHER_ADMIN_PASSWORD }}
+          PROXMOX_TOKEN: ${{ secrets.PROXMOX_TOKEN }}
 
       - name: Cleanup SSH key and virtual env
         if: always()

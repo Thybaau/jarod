@@ -113,3 +113,7 @@ hermes_dashboard_basic_auth_password: ""
 # === Routeur Archer BE9300 (192.168.0.1) — accès en lecture seule ===
 archer_admin_url: "http://192.168.0.1"
 archer_admin_password: "{{ lookup('env', 'ARCHER_ADMIN_PASSWORD') | default('', true) }}"
+
+# === API Proxmox — audit en lecture seule ===
+proxmox_api_url: "https://{{ proxmox_host_ip }}:{{ proxmox_api_port }}"
+proxmox_token: "{{ lookup('env', 'PROXMOX_TOKEN') | default('', true) }}"

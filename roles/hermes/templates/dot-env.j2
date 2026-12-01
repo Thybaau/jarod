@@ -47,3 +47,9 @@ ARCHER_ADMIN_URL={{ archer_admin_url }}
 {% if archer_admin_password %}
 ARCHER_ADMIN_PASSWORD={{ archer_admin_password }}
 {% endif %}
+
+# === API Proxmox (audit lecture seule) ===
+{% if proxmox_token %}
+PROXMOX_API_URL={{ proxmox_api_url }}
+PROXMOX_TOKEN={{ proxmox_token }}
+{% endif %}

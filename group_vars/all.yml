@@ -10,6 +10,8 @@ jarod_home: /home/jarod
 jarod_vm_ip: "192.168.0.150"
 lan_subnet: "192.168.0.0/24"
 traefik_ip: "192.168.0.151"
+proxmox_host_ip: "192.168.0.200"
+proxmox_api_port: 8006
 k8s_master_ip: "192.168.0.102"
 k8s_api_port: 6443
 home_assistant_port: 8123
@@ -27,6 +29,7 @@ ufw_allow_out:
   - { rule: "allow", port: "443", proto: "tcp", to: "any", comment: "HTTPS (Discord, DeepSeek, OpenRouter, GitHub, npm)" }
   - { rule: "allow", port: "{{ k8s_api_port }}", proto: "tcp", to: "{{ k8s_master_ip }}", comment: "K8s API" }
   - { rule: "allow", port: "{{ home_assistant_port }}", proto: "tcp", to: "{{ lan_subnet }}", comment: "Home Assistant" }
+  - { rule: "allow", port: "8006", proto: "tcp", to: "192.168.0.200", comment: "API Proxmox (audit lecture seule)" }
 
 # === Packages système ===
 system_packages:
