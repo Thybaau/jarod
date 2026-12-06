@@ -13,6 +13,7 @@ traefik_ip: "192.168.0.151"
 proxmox_host_ip: "192.168.0.200"
 proxmox_api_port: 8006
 k8s_master_ip: "192.168.0.102"
+k8s_worker_ip: "192.168.0.103"
 k8s_api_port: 6443
 home_assistant_port: 8123
 hermes_dashboard_port: 9119
@@ -20,7 +21,9 @@ hermes_dashboard_port: 9119
 # === UFW — Règles entrantes ===
 ufw_allow_in:
   - { rule: "allow", port: "22", proto: "tcp", from: "{{ lan_subnet }}", comment: "SSH depuis LAN" }
-  - { rule: "allow", port: "{{ hermes_dashboard_port }}", proto: "tcp", from: "{{ traefik_ip }}", comment: "Dashboard depuis Traefik" }
+  # Traefik (pod sur un nœud k3s) sort avec l'IP du nœud (SNAT), pas avec l'IP MetalLB traefik_ip
+  - { rule: "allow", port: "{{ hermes_dashboard_port }}", proto: "tcp", from: "{{ k8s_master_ip }}", comment: "Dashboard depuis Traefik (k3s-master)" }
+  - { rule: "allow", port: "{{ hermes_dashboard_port }}", proto: "tcp", from: "{{ k8s_worker_ip }}", comment: "Dashboard depuis Traefik (k3s-worker-01)" }
 
 # === UFW — Règles sortantes ===
 ufw_allow_out:
