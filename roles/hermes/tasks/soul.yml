@@ -13,7 +13,7 @@
 
 - name: Installer le plugin custom-dangerous-patterns
   ansible.builtin.command:
-    cmd: "{{ hermes_bin }} plugins install scross01/hermes-custom-dangerous-patterns-plugin --enable"
+    cmd: "{{ hermes_bin }} plugins install custom-dangerous-patterns --enable --yes-deps"
   become: true
   become_user: "{{ hermes_user }}"
   environment:
