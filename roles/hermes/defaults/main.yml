@@ -117,3 +117,7 @@ archer_admin_password: "{{ lookup('env', 'ARCHER_ADMIN_PASSWORD') | default('', 
 # === API Proxmox — audit en lecture seule ===
 proxmox_api_url: "https://{{ proxmox_host_ip }}:{{ proxmox_api_port }}"
 proxmox_token: "{{ lookup('env', 'PROXMOX_TOKEN') | default('', true) }}"
+
+# === Home Assistant (192.168.0.103:8123) — lecture d'état ===
+hass_url: "http://192.168.0.103:8123"
+hass_token: "{{ lookup('env', 'HASS_TOKEN') | default('', true) }}"

@@ -53,3 +53,9 @@ ARCHER_ADMIN_PASSWORD={{ archer_admin_password }}
 PROXMOX_API_URL={{ proxmox_api_url }}
 PROXMOX_TOKEN={{ proxmox_token }}
 {% endif %}
+
+# === Home Assistant (lecture d'état) ===
+{% if hass_token %}
+HASS_URL={{ hass_url }}
+HASS_TOKEN={{ hass_token }}
+{% endif %}
